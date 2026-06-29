@@ -230,6 +230,22 @@ const LeafIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
+const CarIcon = ({ size = 16 }: { size?: number }) => (
+  <svg {...svgBase(size)}>
+    <path d="M5 13l1.6-4.6A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.4L19 13" />
+    <path d="M3 13h18v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H6.5v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" />
+    <circle cx="7.5" cy="15.5" r="0.6" />
+    <circle cx="16.5" cy="15.5" r="0.6" />
+  </svg>
+);
+
+const MapPinIcon = ({ size = 16 }: { size?: number }) => (
+  <svg {...svgBase(size)}>
+    <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
+    <circle cx="12" cy="11" r="2" />
+  </svg>
+);
+
 
 // ─── HOOKS ───────────────────────────────────────────────────────────────────
 
@@ -679,6 +695,7 @@ function ShopPage({ navigate }: { navigate: (p: Page) => void }) {
 const repolensStack = ["Next.js", "TypeScript", "Tailwind", "Free AI", "GitHub API"];
 const algoflowStack = ["React", "Vite", "Tailwind", "Algorithms", "Vercel"];
 const happybellyStack = ["Next.js", "TypeScript", "Tailwind", "Groq API", "Llama 3", "Vercel"];
+const basisridesStack = ["React Native", "Expo", "TypeScript", "Supabase", "Maps"];
 
 // Macro rows for the HappyBelly preview — mirrors the real app's protein/carb/fat colors.
 const happybellyMacros = [
@@ -708,6 +725,7 @@ function ProjectsPage({ navigate }: { navigate: (p: Page) => void }) {
   const tilt = useTilt();
   const tiltAlgo = useTilt();
   const tiltHappy = useTilt();
+  const tiltBasis = useTilt();
 
   return (
     <>
@@ -728,6 +746,108 @@ function ProjectsPage({ navigate }: { navigate: (p: Page) => void }) {
       </section>
 
       <section className="section section-grid">
+        <Reveal>
+          <article className="project-feature">
+            {/* ── Left: live demo mockup ── */}
+            <div className="project-showcase">
+              <div
+                ref={tiltBasis.ref}
+                onMouseMove={tiltBasis.onMouseMove}
+                onMouseLeave={tiltBasis.onMouseLeave}
+                className="browser-frame"
+              >
+                <div className="browser-bar">
+                  <span className="browser-dot" />
+                  <span className="browser-dot" />
+                  <span className="browser-dot" />
+                  <span className="browser-url">
+                    <CarIcon size={11} /> basisrides.app
+                  </span>
+                </div>
+                <div className="browser-body">
+                  <span className="rl-badge">
+                    <CarIcon size={11} /> Schedules, swaps & live trips
+                  </span>
+                  <h3 className="rl-headline">
+                    Share the school run
+                    <br />
+                    <span className="rl-gradient">one tap away</span>
+                  </h3>
+                  <div className="br-trip">
+                    <div className="br-trip-head">
+                      <span className="br-avatar">M</span>
+                      <div className="br-trip-who">
+                        <span className="br-trip-name">Maya's carpool</span>
+                        <span className="br-trip-sub">4 riders · Tue AM</span>
+                      </div>
+                      <span className="br-eta">8 min</span>
+                    </div>
+                    <div className="br-route">
+                      <span className="br-route-dot" />
+                      <span className="br-route-line">
+                        <span className="br-route-car">
+                          <CarIcon size={11} />
+                        </span>
+                      </span>
+                      <span className="br-route-pin">
+                        <MapPinIcon size={13} />
+                      </span>
+                    </div>
+                    <div className="br-route-labels">
+                      <span>Oak St</span>
+                      <span>BASIS</span>
+                    </div>
+                  </div>
+                  <div className="br-swaps">
+                    <span className="br-swap-pill">↺ Swap requested</span>
+                    <span className="br-swap-pill br-swap-pill-accent">Accept</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Right: project detail ── */}
+            <div className="project-detail">
+              <Eyebrow>Mobile · Carpooling App</Eyebrow>
+              <h2 className="project-title">
+                Basis<em>Rides</em>
+              </h2>
+              <p className="project-desc">
+                A carpooling app that takes the chaos out of the school run.
+                Families set a weekly driving schedule, swap pickups when
+                something comes up, and follow each trip live on the map so
+                everyone knows when their kid is on the way. Coming to the App
+                Store soon.
+              </p>
+              <div className="project-tags">
+                {basisridesStack.map((t) => (
+                  <span key={t} className="tag">/ {t}</span>
+                ))}
+              </div>
+
+              <div className="project-actions">
+                <a
+                  className="btn-primary"
+                  href="https://basisrides.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Try the live demo</span>
+                  <ArrowUpRight size={16} />
+                </a>
+                <a
+                  className="btn-ghost"
+                  href="https://github.com/realvidhaan/basisrides"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GithubIcon size={16} /> View source
+                </a>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
         <Reveal>
           <article className="project-feature">
             {/* ── Left: live demo mockup ── */}
