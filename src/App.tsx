@@ -1,26 +1,84 @@
-import { useState, useEffect, useRef } from "react";
-import type { ReactNode, MouseEvent as ReactMouseEvent } from "react";
-
-// ─── PROJECT LINKS ───────────────────────────────────────────────────────────
-const REPOLENS_LIVE_URL = "https://repolens-two.vercel.app";
-const REPOLENS_REPO_URL = "https://github.com/realvidhaan/repolens";
-const ALGOFLOW_LIVE_URL = "https://algoflow-seven.vercel.app/";
-const ALGOFLOW_REPO_URL = "https://github.com/realvidhaan/algoflow";
-const HAPPYBELLY_LIVE_URL = "https://happybelly-ai.vercel.app/";
-const HAPPYBELLY_REPO_URL = "https://github.com/realvidhaan/happybelly-ai";
+import { useEffect, useRef, useState } from "react";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
-const products = [
+type Product = {
+  id: number;
+  name: string;
+  price: number | null; // null shows "Price coming soon" and hides the Venmo button
+  category: string;
+  image: string;
+  shortDesc: string;
+  fullDesc: string;
+  tags: string[];
+};
+
+// Newest first: the first five that aren't greeting cards appear in "Latest works".
+const products: Product[] = [
+  {
+    id: 12,
+    name: "Halloween Bobcat",
+    price: null,
+    category: "Drawing",
+    image: "/halloween-bobcat.jpg",
+    shortDesc: "A grinning bobcat with jack-o'-lanterns and a haunted house",
+    fullDesc:
+      "A bobcat in a paw-print shirt shows off a dripping BASIS sign on Halloween, with jack-o'-lanterns at its feet, bats in the air, and a witch flying past the moon.",
+    tags: ["Halloween", "animal", "color"],
+  },
+  {
+    id: 11,
+    name: "The Shelf",
+    price: null,
+    category: "Drawing",
+    image: "/shelf.jpg",
+    shortDesc: "Black and white drawing of a shelf full of collectibles",
+    fullDesc:
+      "A black and white drawing of a crowded shelf: Mario on a question block, a row of Pac-Man ghosts, a toy car, a mug, a tiny skeleton, and a big eight ball poster behind it all.",
+    tags: ["still life", "video games", "black and white"],
+  },
+  {
+    id: 15,
+    name: "Hanging Fruit",
+    price: null,
+    category: "Drawing",
+    image: "/hanging-fruit.jpg",
+    shortDesc: "Black and white drawing of fruit in a hanging tray",
+    fullDesc:
+      "Fruit piled in a hanging tray, with a cloth spilling over the side. Drawn in black and white, with deep shadows behind the bright fruit and folds.",
+    tags: ["still life", "fruit", "black and white"],
+  },
+  {
+    id: 14,
+    name: "Face Studies",
+    price: null,
+    category: "Sketch",
+    image: "/face-studies.jpg",
+    shortDesc: "Studies of an eye, a nose, an ear, and a mouth",
+    fullDesc:
+      "Four studies on one page: an eye, a nose, an ear, and a mouth, each drawn as if carved from a block of stone.",
+    tags: ["study", "portrait", "black and white"],
+  },
+  {
+    id: 13,
+    name: "Pear on a Pillow",
+    price: null,
+    category: "Sketch",
+    image: "/pear-on-a-pillow.jpg",
+    shortDesc: "Sketch of a pear on a pillow above draped cloth",
+    fullDesc:
+      "A pear resting on a pillow, on top of a stool covered in draped cloth, with soft shading in the folds.",
+    tags: ["still life", "fabric", "black and white"],
+  },
   {
     id: 1,
     name: "Intwined Sketch",
     price: 12,
     category: "Sketch",
     image: "/intwined.png",
-    shortDesc: "Cool sketch of a women twirling her hair",
+    shortDesc: "Cool sketch of a woman twirling her hair",
     fullDesc:
-      "A hand-drawin drawing using premium sketching pencils. Each line captures the movement of hair. Sketched on 140 lb cold-press drawing paper.",
+      "A hand-drawn drawing using premium sketching pencils. Each line captures the movement of hair. Sketched on 140 lb cold-press drawing paper.",
     tags: ["sketch", "hair", "hand"],
   },
   {
@@ -53,7 +111,7 @@ const products = [
     image: "/takeoff.png",
     shortDesc: "Cold painting of a spaceship",
     fullDesc:
-      "Acryllic painting of a spaceship taking off. Made on premium canvas.",
+      "Acrylic painting of a spaceship taking off. Made on premium canvas.",
     tags: ["painting", "space", "spaceship"],
   },
   {
@@ -138,9 +196,63 @@ const blogPosts = [
   },
 ];
 
+// ─── PROJECTS ────────────────────────────────────────────────────────────────
+
+const GITHUB_URL = "https://github.com/realvidhaan";
+
+type Project = {
+  name: string;
+  kind: string;
+  desc: string;
+  stack: string[];
+  image: string;
+  isLogo?: boolean;
+  live: string;
+  repo: string;
+};
+
+const projects: Project[] = [
+  {
+    name: "Ridr",
+    kind: "Mobile carpooling app",
+    desc: "A carpooling app for school families. Ridr verifies every parent and student inside their own school's community, so rides only happen with people you already trust. Parents set the days they can drive, get matched with families on the same schedule, and follow each trip live. Fewer cars at pickup also means less gas burned. Coming to the App Store soon.",
+    stack: ["React Native", "Expo", "TypeScript", "NativeWind", "Supabase"],
+    image: "/projects/ridr-logo.png",
+    isLogo: true,
+    live: "https://ridrapp.vercel.app",
+    repo: "https://github.com/realvidhaan/ridr",
+  },
+  {
+    name: "HappyBelly AI",
+    kind: "AI health tool",
+    desc: "A gamified, AI-first calorie and macronutrient tracking web application. Ditch tedious database logging: HappyBelly parses meals from plain English phrases and computer vision photo uploads, utilizing Llama models running on ultra-fast Groq chips with a self-correcting feedback loop.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Groq API", "Llama 3", "Vercel"],
+    image: "/projects/happybelly.png",
+    live: "https://happybelly-ai.vercel.app/",
+    repo: "https://github.com/realvidhaan/happybelly-ai",
+  },
+  {
+    name: "AlgoFlow",
+    kind: "AI algorithm visualizer",
+    desc: "An interactive algorithm visualizer and builder. Create, test, and optimize algorithmic workflows with real-time visual debugging, data structure tracking, and AI-powered optimization insights.",
+    stack: ["React", "Vite", "Tailwind", "Algorithms", "Vercel"],
+    image: "/projects/algoflow.png",
+    live: "https://algoflow-seven.vercel.app/",
+    repo: "https://github.com/realvidhaan/algoflow",
+  },
+  {
+    name: "RepoLens",
+    kind: "AI developer tool",
+    desc: "A visual GitHub repository analyzer. Paste any public repo and get an instant architecture briefing, a live language breakdown, and a chat that actually knows the code. Powered by free AI with no API keys required.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Free AI", "GitHub API"],
+    image: "/projects/repolens.png",
+    live: "https://repolens-two.vercel.app",
+    repo: "https://github.com/realvidhaan/repolens",
+  },
+];
+
 // ─── TYPES ───────────────────────────────────────────────────────────────────
 
-type Product = (typeof products)[0];
 type BlogPost = (typeof blogPosts)[0];
 type Page =
   | { name: "landing" }
@@ -149,182 +261,140 @@ type Page =
   | { name: "blog" }
   | { name: "post"; post: BlogPost }
   | { name: "product"; product: Product };
+type Navigate = (p: Page) => void;
 
-// ─── ICONS ───────────────────────────────────────────────────────────────────
+// ─── CURATION ────────────────────────────────────────────────────────────────
 
-const svgBase = (size: number) => ({
-  xmlns: "http://www.w3.org/2000/svg",
-  width: size,
-  height: size,
-  viewBox: "0 0 24 24",
-  fill: "none" as const,
-  stroke: "currentColor",
-  strokeWidth: 1.75,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-});
+// Product ids in hanging order. Neighbours alternate between colourful and
+// monochrome pieces. Anything not listed here is added to the end, so new
+// products show up in the carousel automatically.
+const carouselOrder = [12, 11, 4, 13, 6, 3, 15, 9, 2, 14, 8, 5, 10, 1, 7];
 
-const ArrowUpRight = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <line x1="7" y1="17" x2="17" y2="7" />
-    <polyline points="7 7 17 7 17 17" />
-  </svg>
-);
+const carouselWorks: Product[] = [
+  ...carouselOrder.flatMap((id) => products.filter((p) => p.id === id)),
+  ...products.filter((p) => !carouselOrder.includes(p.id)),
+];
 
-const ArrowRight = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <line x1="5" y1="12" x2="19" y2="12" />
-    <polyline points="12 5 19 12 12 19" />
-  </svg>
-);
+// Real antique frames, cut out of the Met Museum's public-domain (CC0) photos.
+// Each file is a 9-slice: 100px mitred corners plus sides that repeat seamlessly.
+// Met object numbers: ebony 461304, leaf 459507, ripple 461744, scales 460359,
+// gilt 461295, cassetta 460550.
+const frameNames = ["ebony", "gilt", "leaf", "cassetta", "scales", "ripple"] as const;
 
-const ArrowLeft = ({ size = 18 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <line x1="19" y1="12" x2="5" y2="12" />
-    <polyline points="12 19 5 12 12 5" />
-  </svg>
-);
+// Product id → frame, chosen so carousel neighbours differ and busy pieces get
+// calm frames. Products not listed here take the next frame in rotation.
+// Greeting cards are never framed.
+const frameFor: Record<number, (typeof frameNames)[number]> = {
+  1: "ebony", 2: "gilt", 3: "leaf", 4: "cassetta", 5: "ripple",
+  11: "gilt", 12: "ebony", 13: "scales", 14: "cassetta", 15: "ripple",
+};
 
-const MenuIcon = ({ size = 22 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <line x1="3" y1="8" x2="21" y2="8" />
-    <line x1="3" y1="16" x2="21" y2="16" />
-  </svg>
-);
-
-const XIcon = ({ size = 22 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-);
-
-const GithubIcon = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-  </svg>
-);
-
-const ScanIcon = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-    <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-    <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-    <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
-
-const BarsIcon = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <line x1="6" y1="20" x2="6" y2="13" />
-    <line x1="12" y1="20" x2="12" y2="4" />
-    <line x1="18" y1="20" x2="18" y2="9" />
-  </svg>
-);
-
-const LeafIcon = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <path d="M11 20A7 7 0 0 1 4 13C4 7 9 3 20 4c0 11-5 16-9 16Z" />
-    <path d="M5 21c3-6 7-8 12-9" />
-  </svg>
-);
-
-const CarIcon = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <path d="M5 13l1.6-4.6A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.4L19 13" />
-    <path d="M3 13h18v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H6.5v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" />
-    <circle cx="7.5" cy="15.5" r="0.6" />
-    <circle cx="16.5" cy="15.5" r="0.6" />
-  </svg>
-);
-
-const MapPinIcon = ({ size = 16 }: { size?: number }) => (
-  <svg {...svgBase(size)}>
-    <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" />
-    <circle cx="12" cy="11" r="2" />
-  </svg>
-);
-
+const priceLabel = (p: Product) => (p.price === null ? "price coming soon" : `$${p.price}`);
+const isCard = (p: Product) => p.category === "Greeting Card";
+const shortName = (p: Product) => p.name.replace(" Greeting Card", "");
 
 // ─── HOOKS ───────────────────────────────────────────────────────────────────
 
-function useReveal<T extends HTMLElement>(threshold = 0.12) {
-  const ref = useRef<T>(null);
+const DRIFT_PX_PER_SECOND = 36;
+
+// Slowly drifts a horizontally scrolling element whose content is rendered
+// twice, wrapping at the halfway point. Stops while the visitor is hovering,
+// focusing, dragging or scrolling it, and never starts under reduced motion.
+function useDrift() {
+  const ref = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("revealed");
-          obs.disconnect();
-        }
-      },
-      { threshold }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [threshold]);
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let last = performance.now();
+    let pos = el.scrollLeft;
+    let hovering = false;
+    let resumeAt = 0;
+    let drag: { x: number; left: number; moved: boolean } | null = null;
+
+    const hold = (ms: number) => { resumeAt = performance.now() + ms; };
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      const paused =
+        hovering || drag || now < resumeAt || reduced.matches || el.contains(document.activeElement);
+      if (paused) {
+        pos = el.scrollLeft;
+      } else {
+        const first = el.children[0] as HTMLElement;
+        const second = el.children[el.children.length / 2] as HTMLElement;
+        const loop = second.offsetLeft - first.offsetLeft;
+        pos += DRIFT_PX_PER_SECOND * dt;
+        if (pos >= loop) pos -= loop;
+        el.scrollLeft = pos;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    const onEnter = (e: PointerEvent) => { if (e.pointerType === "mouse") hovering = true; };
+    const onLeave = () => { hovering = false; };
+    const onTouch = () => hold(2500);
+    const onWheel = () => hold(1200);
+
+    // Touch already scrolls natively, so only the mouse needs drag handling.
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, left: el.scrollLeft, moved: false };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 5) drag.moved = true;
+      if (drag.moved) el.scrollLeft = drag.left - dx;
+    };
+    const onUp = () => {
+      if (drag?.moved) {
+        // Letting go of a drag should not also open the painting under the cursor.
+        const swallow = (e: MouseEvent) => { e.stopPropagation(); e.preventDefault(); };
+        window.addEventListener("click", swallow, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener("click", swallow, { capture: true }), 0);
+      }
+      drag = null;
+    };
+
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("touchstart", onTouch, { passive: true });
+    el.addEventListener("touchmove", onTouch, { passive: true });
+    el.addEventListener("wheel", onWheel, { passive: true });
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("pointerenter", onEnter);
+      el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("touchstart", onTouch);
+      el.removeEventListener("touchmove", onTouch);
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+  }, []);
+
   return ref;
 }
 
-function useTilt() {
-  const ref = useRef<HTMLDivElement>(null);
-  const onMove = (e: ReactMouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rx = (py - 0.5) * -8;
-    const ry = (px - 0.5) * 10;
-    el.style.setProperty("--rx", `${rx}deg`);
-    el.style.setProperty("--ry", `${ry}deg`);
-    el.style.setProperty("--mx", `${px * 100}%`);
-    el.style.setProperty("--my", `${py * 100}%`);
-  };
-  const onLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty("--rx", `0deg`);
-    el.style.setProperty("--ry", `0deg`);
-  };
-  return { ref, onMouseMove: onMove, onMouseLeave: onLeave };
-}
-
-// ─── REUSABLE PIECES ─────────────────────────────────────────────────────────
-
-function Marquee({ items }: { items: string[] }) {
-  const repeated = Array.from({ length: 4 }).flatMap(() => items);
-  return (
-    <div className="marquee">
-      <div className="marquee-track">
-        {repeated.map((it, i) => (
-          <span key={i} className="marquee-item">
-            {it}
-            <span className="marquee-dot">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Reveal({ children, delay = 0, as: As = "div" }: { children: ReactNode; delay?: number; as?: React.ElementType }) {
-  const ref = useReveal<HTMLDivElement>();
-  return (
-    <As ref={ref} className="reveal" style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </As>
-  );
-}
-
-function Eyebrow({ children }: { children: ReactNode }) {
-  return <span className="eyebrow">{children}</span>;
-}
-
 // ─── NAV ─────────────────────────────────────────────────────────────────────
+
+const navLinks: { label: string; page: Page; owns: Page["name"][] }[] = [
+  { label: "Vidhaan", page: { name: "landing" }, owns: ["landing"] },
+  { label: "Shop", page: { name: "shop" }, owns: ["shop", "product"] },
+  { label: "Projects", page: { name: "projects" }, owns: ["projects"] },
+  { label: "Blog", page: { name: "blog" }, owns: ["blog", "post"] },
+];
 
 function Nav({
   page,
@@ -333,64 +403,45 @@ function Nav({
   setMenuOpen,
 }: {
   page: Page;
-  navigate: (p: Page) => void;
+  navigate: Navigate;
   menuOpen: boolean;
   setMenuOpen: (v: boolean) => void;
 }) {
-  const links: { label: string; page: Page }[] = [
-    { label: "Index", page: { name: "landing" } },
-    { label: "Shop", page: { name: "shop" } },
-    { label: "Projects", page: { name: "projects" } },
-    { label: "Blog", page: { name: "blog" } },
-  ];
-
   return (
-    <nav className="nav">
-      <div className="nav-inner">
-        <button
-          onClick={() => { navigate({ name: "landing" }); setMenuOpen(false); }}
-          className="nav-logo"
-        >
-          <img src="/logo.png" alt="Vidhaan’s Masterpieces logo" className="logo-mark" />
-          <span className="logo-text">vidhaan's<em>masterpieces</em></span>
-        </button>
-
-        <div className="nav-links">
-          {links.map((link, i) => (
+    <nav className="nav" aria-label="Main">
+      <div className="nav-row">
+        {navLinks.map((link) => {
+          const active = link.owns.includes(page.name);
+          return (
             <button
               key={link.label}
               onClick={() => navigate(link.page)}
-              className={`nav-link ${page.name === link.page.name ? "active" : ""}`}
+              className={`nav-cell ${active ? "active" : ""}`}
+              aria-current={active ? "page" : undefined}
             >
-              <span className="nav-link-num">0{i + 1}</span>
               {link.label}
             </button>
-          ))}
-        </div>
-
-        <div className="nav-actions">
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="nav-burger"
-            aria-label="Menu"
-          >
-            {menuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
-          </button>
-        </div>
+          );
+        })}
+        <button
+          className="nav-cell nav-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
       </div>
 
       {menuOpen && (
-        <div className="nav-mobile">
-          {links.map((link, i) => (
+        <div className="nav-menu" id="mobile-menu">
+          {navLinks.map((link) => (
             <button
               key={link.label}
-              onClick={() => { navigate(link.page); setMenuOpen(false); }}
-              className={`nav-mobile-link ${page.name === link.page.name ? "active" : ""}`}
+              onClick={() => navigate(link.page)}
+              className={`nav-menu-link ${link.owns.includes(page.name) ? "active" : ""}`}
             >
-              <span className="nav-mobile-num">0{i + 1}</span>
-              {link.label}
-              <ArrowUpRight size={18} />
+              {link.page.name === "landing" ? "Home" : link.label}
             </button>
           ))}
         </div>
@@ -399,986 +450,367 @@ function Nav({
   );
 }
 
-// ─── PRODUCT CARD ────────────────────────────────────────────────────────────
+// ─── FRAMED PAINTING ─────────────────────────────────────────────────────────
 
-function ProductCard({
-  product,
-  onClick,
-  index,
-}: {
-  product: Product;
-  onClick: () => void;
-  index: number;
-}) {
-  const tilt = useTilt();
-  const revealRef = useReveal<HTMLDivElement>();
+function Framed({ product, alt = product.shortDesc }: { product: Product; alt?: string }) {
+  const img = <img src={product.image} alt={alt} draggable={false} />;
+  if (isCard(product)) return <span className="framed is-card">{img}</span>;
+  const frame = frameFor[product.id] ?? frameNames[product.id % frameNames.length];
   return (
-    <div ref={revealRef} className="card-wrap reveal" onClick={onClick}>
-      <div
-        ref={tilt.ref}
-        onMouseMove={tilt.onMouseMove}
-        onMouseLeave={tilt.onMouseLeave}
-        className="card"
-      >
-        <div className="card-img-wrap">
-          <img src={product.image} alt={product.name} className="card-img" loading="lazy" />
-          <div className="card-shine" />
-          <span className="card-cat">{product.category}</span>
-          <span className="card-num">№ {String(index + 1).padStart(2, "0")}</span>
-        </div>
-        <div className="card-meta">
-          <h3 className="card-name">{product.name}</h3>
-          <div className="card-row">
-            <span className="card-price">${product.price}.00</span>
-            <span className="card-cta">
-              View <ArrowUpRight size={14} />
-            </span>
-          </div>
-        </div>
-      </div>
+    <span className="framed" style={{ borderImageSource: `url(/frames/${frame}.webp)` }}>{img}</span>
+  );
+}
+
+// ─── CAROUSEL ────────────────────────────────────────────────────────────────
+
+function Carousel({ navigate }: { navigate: Navigate }) {
+  const ref = useDrift();
+  return (
+    <div className="carousel" ref={ref} role="group" aria-label="Paintings and drawings">
+      {[0, 1].flatMap((copy) =>
+        carouselWorks.map((p) => (
+          <button
+            key={`${copy}-${p.id}`}
+            className="carousel-item"
+            onClick={() => navigate({ name: "product", product: p })}
+            aria-label={p.name}
+            aria-hidden={copy === 1 || undefined}
+            tabIndex={copy === 1 ? -1 : undefined}
+          >
+            <Framed product={p} alt="" />
+          </button>
+        ))
+      )}
     </div>
   );
 }
 
-// ─── BLOG CARD ───────────────────────────────────────────────────────────────
+// ─── WORK STRIP (one large piece, the rest as grey thumbnails) ───────────────
 
-function BlogCard({
-  post,
-  onClick,
-  index,
-}: {
-  post: BlogPost;
-  onClick: () => void;
-  index: number;
-}) {
-  const tilt = useTilt();
-  const revealRef = useReveal<HTMLDivElement>();
+function WorkStrip({ works, navigate }: { works: Product[]; navigate: Navigate }) {
+  const [active, setActive] = useState(0);
   return (
-    <div ref={revealRef} className="card-wrap reveal" onClick={onClick}>
-      <div
-        ref={tilt.ref}
-        onMouseMove={tilt.onMouseMove}
-        onMouseLeave={tilt.onMouseLeave}
-        className="card"
-      >
-        <div className="card-img-wrap">
-          <img src="/acsl-logo.png" alt={post.title} className="card-img blog-card-img" loading="lazy" />
-          <div className="card-shine" />
-          <span className="card-cat">{post.category}</span>
-          <span className="card-num">№ {String(index + 1).padStart(2, "0")}</span>
-        </div>
-        <div className="card-meta">
-          <h3 className="card-name">{post.title}</h3>
-          <div className="card-row">
-            <span className="card-price">{post.date}</span>
-            <span className="card-cta">
-              Read <ArrowUpRight size={14} />
-            </span>
-          </div>
-        </div>
-      </div>
+    <div className="strip">
+      {works.map((p, i) => (
+        <button
+          key={p.id}
+          className={`strip-item ${i === active ? "active" : ""}`}
+          onPointerEnter={() => setActive(i)}
+          onFocus={() => setActive(i)}
+          onClick={() => navigate({ name: "product", product: p })}
+        >
+          <Framed product={p} />
+          <span className="strip-caption">
+            <span className="work-name">{p.name}</span>
+            <span className="work-meta">{p.category}, {priceLabel(p)}</span>
+          </span>
+        </button>
+      ))}
     </div>
+  );
+}
+
+// ─── RULED ROW OF THREE WORKS ────────────────────────────────────────────────
+
+function RuledWorks({
+  title,
+  works,
+  navigate,
+}: {
+  title: string;
+  works: Product[];
+  navigate: Navigate;
+}) {
+  return (
+    <section className="ruled">
+      <div className="ruled-head">
+        <h2 className="section-title">{title}</h2>
+        <button className="text-link" onClick={() => navigate({ name: "shop" })}>Visit shop</button>
+      </div>
+      <div className="ruled-grid">
+        {works.map((p) => (
+          <button
+            key={p.id}
+            className="ruled-cell"
+            onClick={() => navigate({ name: "product", product: p })}
+          >
+            <span className="ruled-art"><Framed product={p} /></span>
+            <span className="work-name">{shortName(p)}</span>
+            <span className="work-meta">{p.category}, {priceLabel(p)}</span>
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }
 
 // ─── LANDING ─────────────────────────────────────────────────────────────────
 
-function LandingPage({ navigate }: { navigate: (p: Page) => void }) {
+function LandingPage({ navigate }: { navigate: Navigate }) {
   return (
     <>
-      {/* HERO */}
       <section className="hero">
-        <div className="hero-grain" />
-        <div className="hero-meta">
-          <span>EST. 2024</span>
-          <span className="dot">/</span>
-          <span>VIDHAAN.INFO</span>
-          <span className="dot">/</span>
-          <span>EDITION 002</span>
-        </div>
-
-        <h1 className="hero-title">
-          <span className="hero-line">vidhaan's</span>
-          <span className="hero-line hero-line-2">
-            master<em>pieces</em>
-          </span>
-        </h1>
-
-        <div className="hero-bottom">
-          <div className="hero-tag">
-            <span className="hero-tag-num">/01</span>
-            <p>
-              Original drawings, watercolor paintings &amp; hand-illustrated greeting cards. Every piece made with care
-              by an 11-year-old artist.
-            </p>
-          </div>
-          <div className="hero-actions">
-            <button className="btn-primary" onClick={() => navigate({ name: "shop" })}>
-              <span>Shop the collection</span>
-              <ArrowUpRight size={16} />
-            </button>
-          </div>
-        </div>
+        <Carousel navigate={navigate} />
+        <p className="hero-intro">
+          Original drawings, watercolor paintings, and hand-illustrated greeting cards.
+        </p>
+        <h1 className="wordmark wordmark-intro"><span>Vidhaan</span></h1>
       </section>
 
-      {/* MARQUEE */}
-      <Marquee items={["HANDCRAFTED", "ORIGINAL ART", "WATERCOLOR", "DRAWING", "GREETING CARDS", "SINCE 2026"]} />
-
-      {/* FEATURED EDITORIAL */}
-      <section className="section">
+      <section className="works">
         <div className="section-head">
-          <div>
-            <Eyebrow>/ 02 Featured</Eyebrow>
-            <h2 className="section-title">Latest works,<br /><em>fresh from the studio.</em></h2>
-          </div>
-          <Reveal>
-            <button className="btn-ghost" onClick={() => navigate({ name: "shop" })}>
-              All works <ArrowRight size={14} />
-            </button>
-          </Reveal>
+          <h2 className="section-title">Latest works</h2>
+          <button className="text-link" onClick={() => navigate({ name: "shop" })}>View all works</button>
         </div>
-
-        <div className="editorial">
-          {products.slice(0, 3).map((p, i) => (
-            <EditorialItem
-              key={p.id}
-              product={p}
-              index={i}
-              onClick={() => navigate({ name: "product", product: p })}
-            />
-          ))}
-        </div>
+        <WorkStrip works={products.filter((p) => !isCard(p)).slice(0, 5)} navigate={navigate} />
       </section>
 
-      {/* BLOG TEASER */}
-      <section className="section">
+      <section className="bleed" style={{ backgroundImage: "url(/water-lily.png)" }}>
+        <p className="bleed-text">Made by hand,<br />made with love.</p>
+      </section>
+
+      <RuledWorks title="Greeting cards" works={products.filter(isCard).slice(0, 3)} navigate={navigate} />
+
+      <section className="journal">
         <div className="section-head">
-          <div>
-            <Eyebrow>/ 03 Writing</Eyebrow>
-            <h2 className="section-title">From the<br /><em>journal.</em></h2>
-          </div>
-          <Reveal>
-            <button className="btn-ghost" onClick={() => navigate({ name: "blog" })}>
-              All posts <ArrowRight size={14} />
-            </button>
-          </Reveal>
+          <h2 className="section-title">From the journal</h2>
+          <button className="text-link" onClick={() => navigate({ name: "blog" })}>All posts</button>
         </div>
-
-        <div className="journal-list">
-          {blogPosts.map((post, i) => (
-            <Reveal key={post.id}>
-              <button
-                className="journal-row"
-                style={{ width: "100%", background: "none", textAlign: "left" }}
-                onClick={() => navigate({ name: "post", post })}
-              >
-                <span className="journal-num">0{i + 1}</span>
-                <div className="journal-content">
-                  <h3 className="journal-title">{post.title}</h3>
-                  <p className="journal-preview">{post.preview}</p>
-                </div>
-                <div className="journal-meta">
-                  <span>{post.date}</span>
-                  <span className="journal-arrow">
-                    <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </button>
-            </Reveal>
-          ))}
-        </div>
+        <PostList navigate={navigate} />
       </section>
-
-      <Footer navigate={navigate} />
     </>
-  );
-}
-
-// ─── EDITORIAL ITEM (alternating magazine layout) ────────────────────────────
-
-function EditorialItem({
-  product,
-  index,
-  onClick,
-}: {
-  product: Product;
-  index: number;
-  onClick: () => void;
-}) {
-  const tilt = useTilt();
-  const reverse = index % 2 === 1;
-  return (
-    <Reveal>
-      <div className={`editorial-row ${reverse ? "reverse" : ""}`} onClick={onClick}>
-        <div className="editorial-img-col">
-          <div
-            ref={tilt.ref}
-            onMouseMove={tilt.onMouseMove}
-            onMouseLeave={tilt.onMouseLeave}
-            className="editorial-img-frame"
-          >
-            <img src={product.image} alt={product.name} loading="lazy" />
-            <span className="editorial-num">№ {String(index + 1).padStart(2, "0")}</span>
-          </div>
-        </div>
-        <div className="editorial-text-col">
-          <Eyebrow>{product.category}</Eyebrow>
-          <h3 className="editorial-title">{product.name}</h3>
-          <p className="editorial-desc">{product.fullDesc}</p>
-          <div className="editorial-row-bottom">
-            <span className="editorial-price">${product.price}.00</span>
-            <span className="editorial-cta">
-              View piece <ArrowUpRight size={16} />
-            </span>
-          </div>
-        </div>
-      </div>
-    </Reveal>
   );
 }
 
 // ─── SHOP PAGE ───────────────────────────────────────────────────────────────
 
-function ShopPage({ navigate }: { navigate: (p: Page) => void }) {
+function ShopPage({ navigate }: { navigate: Navigate }) {
   const [filter, setFilter] = useState("All");
   const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
   const filtered = filter === "All" ? products : products.filter((p) => p.category === filter);
 
   return (
     <>
-      <section className="page-head">
-        <div className="hero-grain" />
-        <Eyebrow>/ Shop Vol. 01</Eyebrow>
-        <h1 className="page-title">
-          The <em>collection.</em>
-        </h1>
-        <p className="page-sub">
-          Original works · No prints, no reprints · Each one one-of-a-kind.
-        </p>
-
-        <div className="filters">
+      <header className="page-head">
+        <h1 className="page-title">The collection</h1>
+        <div className="filters" role="group" aria-label="Filter by type">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setFilter(cat)}
               className={`filter ${filter === cat ? "active" : ""}`}
+              aria-pressed={filter === cat}
             >
               {cat}
-              {filter === cat && <span className="filter-mark"></span>}
             </button>
           ))}
         </div>
+        <p className="page-note">Original works. No prints, no reprints. Each one is one of a kind.</p>
+      </header>
+
+      <section className="wall">
+        {filtered.map((p) => (
+          <button
+            key={p.id}
+            className="wall-item"
+            onClick={() => navigate({ name: "product", product: p })}
+          >
+            <Framed product={p} />
+            <span className="wall-caption">
+              <span className="work-name">{shortName(p)}</span>
+              <span className="work-meta">{p.category}, {priceLabel(p)}</span>
+            </span>
+          </button>
+        ))}
       </section>
-
-      <section className="section section-grid">
-        <div className="grid">
-          {filtered.map((p, i) => (
-            <ProductCard
-              key={p.id}
-              product={p}
-              index={i}
-              onClick={() => navigate({ name: "product", product: p })}
-            />
-          ))}
-        </div>
-      </section>
-
-      <Marquee items={["EVERY PIECE ORIGINAL", "HAND MADE", "ONE OF ONE", "NO REPRINTS"]} />
-
-      <Footer navigate={navigate} />
     </>
   );
 }
 
 // ─── PROJECTS PAGE ───────────────────────────────────────────────────────────
 
-const repolensStack = ["Next.js", "TypeScript", "Tailwind", "Free AI", "GitHub API"];
-const algoflowStack = ["React", "Vite", "Tailwind", "Algorithms", "Vercel"];
-const happybellyStack = ["Next.js", "TypeScript", "Tailwind", "Groq API", "Llama 3", "Vercel"];
-const basisridesStack = ["React Native", "Expo", "TypeScript", "Supabase", "Maps"];
-
-// Macro rows for the HappyBelly preview — mirrors the real app's protein/carb/fat colors.
-const happybellyMacros = [
-  { label: "Protein", val: "138 / 165 g", pct: 84, color: "#fb7185" },
-  { label: "Carbs", val: "196 / 240 g", pct: 82, color: "#38bdf8" },
-  { label: "Fats", val: "58 / 73 g", pct: 79, color: "#a78bfa" },
-];
-
-// A mid-sort snapshot for the AlgoFlow preview bars. `state` mirrors the real
-// visualizer palette: comparing (bright accent), sorted (deep accent), idle.
-const algoflowBars: { h: number; state?: "cmp" | "done" }[] = [
-  { h: 34, state: "done" },
-  { h: 48, state: "done" },
-  { h: 62, state: "done" },
-  { h: 90, state: "cmp" },
-  { h: 44 },
-  { h: 72, state: "cmp" },
-  { h: 30 },
-  { h: 84 },
-  { h: 52 },
-  { h: 66 },
-  { h: 38 },
-  { h: 58 },
-];
-
-function ProjectsPage({ navigate }: { navigate: (p: Page) => void }) {
-  const tilt = useTilt();
-  const tiltAlgo = useTilt();
-  const tiltHappy = useTilt();
-  const tiltBasis = useTilt();
-
+function ProjectsPage() {
   return (
     <>
-      <section className="page-head">
-        <div className="hero-grain" />
-        <Eyebrow>/ Projects Vol. 01</Eyebrow>
-        <h1 className="page-title">
-          Things I've <em>built.</em>
-        </h1>
-        <a
-          href="https://github.com/realvidhaan"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="page-github-link"
-        >
-          <GithubIcon size={14} /> github.com/realvidhaan
+      <header className="page-head">
+        <h1 className="page-title">Things I've built</h1>
+        <a className="page-sub text-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+          github.com/realvidhaan
         </a>
-      </section>
+      </header>
 
-      <section className="section section-grid">
-        <Reveal>
-          <article className="project-feature">
-            {/* ── Left: live demo mockup ── */}
-            <div className="project-showcase">
-              <div
-                ref={tiltBasis.ref}
-                onMouseMove={tiltBasis.onMouseMove}
-                onMouseLeave={tiltBasis.onMouseLeave}
-                className="browser-frame"
-              >
-                <div className="browser-bar">
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-url">
-                    <CarIcon size={11} /> basisrides.app
-                  </span>
-                </div>
-                <div className="browser-body">
-                  <span className="rl-badge">
-                    <CarIcon size={11} /> Schedules, swaps & live trips
-                  </span>
-                  <h3 className="rl-headline">
-                    Share the school run
-                    <br />
-                    <span className="rl-gradient">one tap away</span>
-                  </h3>
-                  <div className="br-trip">
-                    <div className="br-trip-head">
-                      <span className="br-avatar">M</span>
-                      <div className="br-trip-who">
-                        <span className="br-trip-name">Maya's carpool</span>
-                        <span className="br-trip-sub">4 riders · Tue AM</span>
-                      </div>
-                      <span className="br-eta">8 min</span>
-                    </div>
-                    <div className="br-route">
-                      <span className="br-route-dot" />
-                      <span className="br-route-line">
-                        <span className="br-route-car">
-                          <CarIcon size={11} />
-                        </span>
-                      </span>
-                      <span className="br-route-pin">
-                        <MapPinIcon size={13} />
-                      </span>
-                    </div>
-                    <div className="br-route-labels">
-                      <span>Oak St</span>
-                      <span>BASIS</span>
-                    </div>
-                  </div>
-                  <div className="br-swaps">
-                    <span className="br-swap-pill">↺ Swap requested</span>
-                    <span className="br-swap-pill br-swap-pill-accent">Accept</span>
-                  </div>
-                </div>
-              </div>
+      {projects.map((p) => (
+        <article className="project" key={p.name}>
+          <a
+            className={`project-shot ${p.isLogo ? "is-logo" : ""}`}
+            href={p.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${p.name}`}
+          >
+            <img src={p.image} alt="" loading="lazy" />
+          </a>
+          <div className="project-info">
+            <h2 className="project-name">{p.name}</h2>
+            <span className="chip">{p.kind}</span>
+            <p className="project-desc">{p.desc}</p>
+            <p className="work-meta">Built with {p.stack.join(", ")}</p>
+            <div className="project-links">
+              <a className="button" href={p.live} target="_blank" rel="noopener noreferrer">
+                Try the live demo
+              </a>
+              <a className="text-link" href={p.repo} target="_blank" rel="noopener noreferrer">
+                View source
+              </a>
             </div>
-
-            {/* ── Right: project detail ── */}
-            <div className="project-detail">
-              <Eyebrow>Mobile · Carpooling App</Eyebrow>
-              <h2 className="project-title">
-                Basis<em>Rides</em>
-              </h2>
-              <p className="project-desc">
-                A carpooling app that takes the chaos out of the school run.
-                Families set a weekly driving schedule, swap pickups when
-                something comes up, and follow each trip live on the map so
-                everyone knows when their kid is on the way. Coming to the App
-                Store soon.
-              </p>
-              <div className="project-tags">
-                {basisridesStack.map((t) => (
-                  <span key={t} className="tag">/ {t}</span>
-                ))}
-              </div>
-
-              <div className="project-actions">
-                <a
-                  className="btn-primary"
-                  href="https://basisrides.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Try the live demo</span>
-                  <ArrowUpRight size={16} />
-                </a>
-                <a
-                  className="btn-ghost"
-                  href="https://github.com/realvidhaan/basisrides"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GithubIcon size={16} /> View source
-                </a>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal>
-          <article className="project-feature">
-            {/* ── Left: live demo mockup ── */}
-            <div className="project-showcase">
-              <div
-                ref={tiltHappy.ref}
-                onMouseMove={tiltHappy.onMouseMove}
-                onMouseLeave={tiltHappy.onMouseLeave}
-                className="browser-frame"
-              >
-                <div className="browser-bar">
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-url">
-                    <LeafIcon size={11} /> happybelly.app
-                  </span>
-                </div>
-                <div className="browser-body">
-                  <span className="rl-badge">
-                    <LeafIcon size={11} /> Log a meal in plain English or a photo
-                  </span>
-                  <h3 className="rl-headline">
-                    Track macros,
-                    <br />
-                    <span className="rl-gradient">gamified</span>
-                  </h3>
-                  <div className="hb-stats">
-                    <div className="hb-ring">
-                      <div className="hb-ring-inner">
-                        <span className="hb-ring-val">1,840</span>
-                        <span className="hb-ring-target">/ 2,200 kcal</span>
-                      </div>
-                    </div>
-                    <div className="hb-macros">
-                      {happybellyMacros.map((m) => (
-                        <div className="hb-macro" key={m.label}>
-                          <div className="hb-macro-top">
-                            <span>{m.label}</span>
-                            <span>{m.val}</span>
-                          </div>
-                          <div className="hb-macro-track">
-                            <span
-                              className="hb-macro-fill"
-                              style={{ width: `${m.pct}%`, background: m.color }}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="hb-xp">
-                    <span className="hb-xp-badge">★ LV 3</span>
-                    <span className="hb-xp-track">
-                      <span className="hb-xp-fill" />
-                    </span>
-                    <span className="hb-xp-num">142 XP</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Right: project detail ── */}
-            <div className="project-detail">
-              <Eyebrow>Health · AI Tool</Eyebrow>
-              <h2 className="project-title">
-                HappyBelly <em>AI</em>
-              </h2>
-              <p className="project-desc">
-                A gamified, AI-first calorie and macronutrient tracking web
-                application. Ditch tedious database logging—HappyBelly parses
-                meals from plain English phrases and computer vision photo
-                uploads, utilizing Llama models running on ultra-fast Groq chips
-                with a self-correcting feedback loop.
-              </p>
-              <div className="project-tags">
-                {happybellyStack.map((t) => (
-                  <span key={t} className="tag">/ {t}</span>
-                ))}
-              </div>
-
-              <div className="project-actions">
-                <a
-                  className="btn-primary"
-                  href={HAPPYBELLY_LIVE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Try the live demo</span>
-                  <ArrowUpRight size={16} />
-                </a>
-                <a
-                  className="btn-ghost"
-                  href={HAPPYBELLY_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GithubIcon size={16} /> View source
-                </a>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal>
-          <article className="project-feature">
-            {/* ── Left: live demo mockup ── */}
-            <div className="project-showcase">
-              <div
-                ref={tiltAlgo.ref}
-                onMouseMove={tiltAlgo.onMouseMove}
-                onMouseLeave={tiltAlgo.onMouseLeave}
-                className="browser-frame"
-              >
-                <div className="browser-bar">
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-url">
-                    <BarsIcon size={11} /> algoflow.app
-                  </span>
-                </div>
-                <div className="browser-body">
-                  <span className="rl-badge">
-                    <BarsIcon size={11} /> Watch any algorithm run, step by step
-                  </span>
-                  <h3 className="rl-headline">
-                    Sorting, visualized
-                    <br />
-                    <span className="rl-gradient">one frame at a time</span>
-                  </h3>
-                  <div className="af-bars">
-                    {algoflowBars.map((bar, i) => (
-                      <span
-                        key={i}
-                        className={`af-bar${bar.state ? ` af-bar-${bar.state}` : ""}`}
-                        style={{ height: `${bar.h}%` }}
-                      />
-                    ))}
-                  </div>
-                  <div className="af-controls">
-                    <span className="af-play">▶</span>
-                    <span className="af-track">
-                      <span className="af-progress" />
-                    </span>
-                    <span className="af-step">Step 18 / 31</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Right: project detail ── */}
-            <div className="project-detail">
-              <Eyebrow>AI · Algorithm Visualizer</Eyebrow>
-              <h2 className="project-title">
-                Algo<em>Flow</em>
-              </h2>
-              <p className="project-desc">
-                An interactive algorithm visualizer and builder. Create, test,
-                and optimize algorithmic workflows with real-time visual
-                debugging, data structure tracking, and AI-powered optimization
-                insights.
-              </p>
-              <div className="project-tags">
-                {algoflowStack.map((t) => (
-                  <span key={t} className="tag">/ {t}</span>
-                ))}
-              </div>
-
-              <div className="project-actions">
-                <a
-                  className="btn-primary"
-                  href={ALGOFLOW_LIVE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Try the live demo</span>
-                  <ArrowUpRight size={16} />
-                </a>
-                <a
-                  className="btn-ghost"
-                  href={ALGOFLOW_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GithubIcon size={16} /> View source
-                </a>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal>
-          <article className="project-feature">
-            {/* ── Left: live demo mockup ── */}
-            <div className="project-showcase">
-              <div
-                ref={tilt.ref}
-                onMouseMove={tilt.onMouseMove}
-                onMouseLeave={tilt.onMouseLeave}
-                className="browser-frame"
-              >
-                <div className="browser-bar">
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-url">
-                    <ScanIcon size={11} /> repolens.app
-                  </span>
-                </div>
-                <div className="browser-body">
-                  <span className="rl-badge">
-                    <ScanIcon size={11} /> Understand any codebase in 60s
-                  </span>
-                  <h3 className="rl-headline">
-                    See any GitHub repo
-                    <br />
-                    <span className="rl-gradient">through a clear lens</span>
-                  </h3>
-                  <div className="rl-search">
-                    <ScanIcon size={13} />
-                    <span className="rl-search-text">vercel/next.js</span>
-                    <span className="rl-search-btn">Analyze</span>
-                  </div>
-                  <div className="rl-tiles">
-                    <div className="rl-tile rl-tile-wide">
-                      <span className="rl-tile-dot" />
-                      <span className="rl-tile-dot" />
-                      <span className="rl-tile-dot" />
-                    </div>
-                    <div className="rl-tile rl-tile-tall" />
-                    <div className="rl-tile" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Right: project detail ── */}
-            <div className="project-detail">
-              <Eyebrow>AI · Developer Tool</Eyebrow>
-              <h2 className="project-title">
-                Repo<em>Lens</em>
-              </h2>
-              <p className="project-desc">
-                A visual GitHub repository analyzer. Paste any public repo and
-                get an instant architecture briefing, a live language
-                breakdown, and a chat that actually knows the code. Powered by
-                free AI with no API keys required.
-              </p>
-              <div className="project-tags">
-                {repolensStack.map((t) => (
-                  <span key={t} className="tag">/ {t}</span>
-                ))}
-              </div>
-
-              <div className="project-actions">
-                <a
-                  className="btn-primary"
-                  href={REPOLENS_LIVE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Try the live demo</span>
-                  <ArrowUpRight size={16} />
-                </a>
-                <a
-                  className="btn-ghost"
-                  href={REPOLENS_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GithubIcon size={16} /> View source
-                </a>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-
-      </section>
-
-      <Marquee items={["DESIGNED & BUILT", "AI POWERED", "SHIPPED WITH CARE", "MORE SOON"]} />
-
-      <Footer navigate={navigate} />
+          </div>
+        </article>
+      ))}
     </>
   );
 }
 
 // ─── BLOG PAGE ───────────────────────────────────────────────────────────────
 
-function BlogPage({ navigate }: { navigate: (p: Page) => void }) {
+function PostList({ navigate }: { navigate: Navigate }) {
+  return (
+    <div className="posts">
+      {blogPosts.map((post) => (
+        <button key={post.id} className="post-row" onClick={() => navigate({ name: "post", post })}>
+          <span className="post-row-text">
+            <span className="post-row-title">{post.title}</span>
+            <span className="post-row-preview">{post.preview}</span>
+            <span className="work-meta">{post.category}, {post.date}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function BlogPage({ navigate }: { navigate: Navigate }) {
   return (
     <>
-      <section className="page-head">
-        <div className="hero-grain" />
-        <Eyebrow>/ Blog Vol. 01</Eyebrow>
-        <h1 className="page-title">
-          Things I've <em>written.</em>
-        </h1>
-        <p className="page-sub">Competitions · Reflections · Projects</p>
-      </section>
-
-      <section className="section section-grid">
-        <div className="grid">
-          {blogPosts.map((post, i) => (
-            <BlogCard
-              key={post.id}
-              post={post}
-              index={i}
-              onClick={() => navigate({ name: "post", post })}
-            />
-          ))}
-        </div>
-      </section>
-
-      <Marquee items={["WRITTEN BY HAND", "COMPETITIONS", "PROJECTS", "REFLECTIONS", "THOUGHTS"]} />
-
-      <Footer navigate={navigate} />
+      <header className="page-head">
+        <h1 className="page-title">Things I've written</h1>
+        <p className="page-sub">Competitions, reflections, and projects.</p>
+      </header>
+      <PostList navigate={navigate} />
     </>
   );
 }
 
 // ─── BLOG POST PAGE ──────────────────────────────────────────────────────────
 
+const SCORE = "39 out of 40";
+const ACSL = "ACSL Finals";
+
 function renderPostBody(text: string) {
-  const SCORE = "39 out of 40";
-  const ACSL = "ACSL Finals";
-  return text.split("\n\n").map((para, i) => {
-    // Split on both special tokens
-    const parts: React.ReactNode[] = [];
-    let remaining = para;
-    let key = 0;
-
-    while (remaining.length > 0) {
-      const scoreIdx = remaining.indexOf(SCORE);
-      const acslIdx = remaining.indexOf(ACSL);
-
-      // Find the earliest match
-      const firstIdx =
-        scoreIdx === -1 ? acslIdx :
-        acslIdx === -1 ? scoreIdx :
-        Math.min(scoreIdx, acslIdx);
-
-      if (firstIdx === -1) {
-        parts.push(remaining);
-        break;
-      }
-
-      // Push text before match
-      if (firstIdx > 0) parts.push(remaining.slice(0, firstIdx));
-
-      if (firstIdx === scoreIdx) {
-        parts.push(<span key={key++} className="score-badge">{SCORE}</span>);
-        remaining = remaining.slice(firstIdx + SCORE.length);
-      } else {
-        parts.push(
-          <a key={key++} href="https://www.acsl.org" target="_blank" rel="noopener noreferrer" className="post-link">
-            {ACSL}
-          </a>
-        );
-        remaining = remaining.slice(firstIdx + ACSL.length);
-      }
-    }
-
-    return <p key={i}>{parts}</p>;
-  });
+  return text.split("\n\n").map((para, i) => (
+    <p key={i}>
+      {para.split(new RegExp(`(${SCORE}|${ACSL})`)).map((part, j) => {
+        if (part === SCORE) return <mark key={j}>{part}</mark>;
+        if (part === ACSL) {
+          return (
+            <a key={j} href="https://www.acsl.org" target="_blank" rel="noopener noreferrer">{part}</a>
+          );
+        }
+        return part;
+      })}
+    </p>
+  ));
 }
 
-function BlogPostPage({
-  post,
-  navigate,
-}: {
-  post: BlogPost;
-  navigate: (p: Page) => void;
-}) {
+function BlogPostPage({ post, navigate }: { post: BlogPost; navigate: Navigate }) {
   return (
-    <>
-      <div className="post">
-        <button className="back-link" onClick={() => navigate({ name: "blog" })}>
-          <ArrowLeft size={16} /> Back to blog
-        </button>
-        <div className="post-meta">
-          <span>{post.date}</span>
-          <span className="dot">/</span>
-          <span>{post.category}</span>
+    <article>
+      <header className="page-head">
+        <p className="crumbs">
+          <button onClick={() => navigate({ name: "blog" })}>Blog</button> / <span>{post.title}</span>
+        </p>
+        <h1 className="page-title page-title-long">{post.title}</h1>
+      </header>
+      <div className="post-layout">
+        <div>
+          <span className="chip">{post.category}</span>
+          <p className="work-meta">{post.date}</p>
         </div>
-        <h1 className="post-title">{post.title}</h1>
-        <div className="post-divider" />
-        <div className="post-body">{renderPostBody(post.body)}</div>
-        <div className="post-cta">
-          <p className="post-cta-text">Thanks for reading.</p>
-          <button className="btn-ghost" onClick={() => navigate({ name: "blog" })}>
-            <ArrowLeft size={16} /> All posts
-          </button>
+        <div className="post-body">
+          {renderPostBody(post.body)}
+          <p className="post-thanks">Thanks for reading.</p>
+          <button className="text-link" onClick={() => navigate({ name: "blog" })}>All posts</button>
         </div>
       </div>
-      <Footer navigate={navigate} />
-    </>
+    </article>
   );
 }
 
 // ─── PRODUCT DETAIL ──────────────────────────────────────────────────────────
 
-function ProductDetailPage({ product, navigate }: { product: Product; navigate: (p: Page) => void }) {
-  const tilt = useTilt();
+function ProductDetailPage({ product, navigate }: { product: Product; navigate: Navigate }) {
+  // Prefer pieces of the same kind, then fill up with the rest.
+  const others = products.filter((p) => p.id !== product.id);
+  const related = [
+    ...others.filter((p) => isCard(p) === isCard(product)),
+    ...others.filter((p) => isCard(p) !== isCard(product)),
+  ].slice(0, 3);
 
   return (
     <>
-      <section className="product-detail">
-        <button className="back-link" onClick={() => navigate({ name: "shop" })}>
-          <ArrowLeft size={16} /> Back to collection
-        </button>
+      <header className="page-head">
+        <p className="crumbs">
+          <button onClick={() => navigate({ name: "shop" })}>Shop</button> / <span>{product.name}</span>
+        </p>
+        <h1 className="page-title page-title-long">{product.name}</h1>
+      </header>
 
-        <div className="product-grid">
-          <div
-            ref={tilt.ref}
-            onMouseMove={tilt.onMouseMove}
-            onMouseLeave={tilt.onMouseLeave}
-            className="product-img-frame"
-          >
-            <img src={product.image} alt={product.name} />
-            <span className="product-img-num">№ {String(product.id).padStart(2, "0")}</span>
-          </div>
-
-          <div className="product-info">
-            <Eyebrow>{product.category}</Eyebrow>
-            <h1 className="product-title">{product.name}</h1>
-            <div className="product-divider" />
-            <p className="product-price">${product.price}.00</p>
-            <p className="product-desc">{product.fullDesc}</p>
-
-            <div className="product-tags">
-              {product.tags.map((t) => (
-                <span key={t} className="tag">/ {t}</span>
-              ))}
-            </div>
-
-
-
-            <a
-              href={`https://venmo.com/Minu-Agarwal?txn=pay&note=${encodeURIComponent(product.name)}&amount=${product.price}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "10px",
-                width: "100%",
-                padding: "18px 32px",
-                background: "#3D95CE",
-                color: "#fff",
-                fontFamily: "Inter, sans-serif",
-                fontWeight: 700,
-                fontSize: "16px",
-                borderRadius: "9999px",
-                border: "none",
-                cursor: "pointer",
-                textDecoration: "none",
-                boxShadow: "0 4px 16px rgba(61,149,206,0.45)",
-                transition: "all 0.2s ease",
-                marginTop: "12px",
-              }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "#2d7ab0";
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)";
-                (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 8px 24px rgba(61,149,206,0.55)";
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "#3D95CE";
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
-                (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 4px 16px rgba(61,149,206,0.45)";
-              }}
-            >
-              {/* Venmo logo mark */}
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="24" height="24" rx="4" fill="white" fillOpacity="0.2"/>
-                <path d="M19.5 3C20.3 4.6 20.7 6.3 20.7 8.5C20.7 14.6 15.7 22.3 11.8 22.3C8.1 22.3 7.4 17.8 5.9 13C5.2 10.9 4.4 8.6 3 8.6L4.7 7.2C7 7.2 9 9.9 9.9 12.6C10.5 14.5 11 17.3 12.3 17.3C14.3 17.3 17.3 11.8 17.3 7.9C17.3 5.9 16.7 4.5 15.8 3.5L19.5 3Z" fill="white"/>
-              </svg>
-              <span style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, color: "#fff", letterSpacing: "0.01em" }}>
-                Pay ${product.price}.00 with Venmo
-              </span>
-            </a>
-
-            <p className="product-note">Free shipping · Pay securely via Venmo · Made with care</p>
-          </div>
+      <section className="product">
+        <div className="product-art">
+          <Framed product={product} />
+        </div>
+        <div className="product-info">
+          <span className="chip">{product.category}</span>
+          <p className="product-desc">{product.fullDesc}</p>
+          <p className="work-meta">Tagged {product.tags.join(", ")}</p>
+          {product.price === null ? (
+            <p className="product-soon">Price coming soon</p>
+          ) : (
+            <>
+              <p className="product-price">${product.price}</p>
+              <a
+                className="venmo"
+                href={`https://venmo.com/Minu-Agarwal?txn=pay&note=${encodeURIComponent(product.name)}&amount=${product.price}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pay ${product.price} with Venmo
+              </a>
+              <p className="work-meta">Free shipping. Pay securely via Venmo. Made with care.</p>
+            </>
+          )}
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <Eyebrow>/ More works</Eyebrow>
-            <h2 className="section-title">You might also like.</h2>
-          </div>
-        </div>
-        <div className="grid">
-          {products.filter((p) => p.id !== product.id).slice(0, 3).map((p, i) => (
-            <ProductCard
-              key={p.id}
-              product={p}
-              index={i}
-              onClick={() => navigate({ name: "product", product: p })}
-            />
-          ))}
-        </div>
-      </section>
-
-      <Footer navigate={navigate} />
+      <RuledWorks title="You might also like" works={related} navigate={navigate} />
     </>
   );
 }
 
 // ─── FOOTER ──────────────────────────────────────────────────────────────────
 
-function Footer({ navigate }: { navigate: (p: Page) => void }) {
+function Footer({ navigate }: { navigate: Navigate }) {
   return (
     <footer className="footer">
-      <div className="footer-top">
-        <h2 className="footer-big">
-          Made by <em>hand,</em><br />
-          made with <em>love.</em>
-        </h2>
-        <button className="btn-primary" onClick={() => navigate({ name: "shop" })}>
-          <span>Shop the collection</span>
-          <ArrowUpRight size={16} />
-        </button>
+      <div className="footer-links">
+        {navLinks.slice(1).map((link) => (
+          <button key={link.label} onClick={() => navigate(link.page)}>{link.label}</button>
+        ))}
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div className="footer-bottom">
+      <p className="wordmark" aria-hidden="true"><span>Vidhaan</span></p>
+      <div className="footer-end">
         <span>© 2026 vidhaan.info</span>
-        <span>Edition 002</span>
-        <span>All works original</span>
+        <span>Vidhaan's Masterpieces, all works original</span>
       </div>
     </footer>
   );
@@ -1390,28 +822,27 @@ export default function App() {
   const [page, setPage] = useState<Page>({ name: "landing" });
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navigate = (p: Page) => {
+  const navigate: Navigate = (p) => {
     setPage(p);
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
-  // Re-mount key to trigger page-enter animation
-  const pageKey = `${page.name}-${
-    page.name === "product" ? page.product.id : ""
-  }`;
+  // Remount <main> per page so local state (filters, active work) starts fresh.
+  const pageKey = page.name === "product" ? `product-${page.product.id}` : page.name;
 
   return (
     <div className="app">
       <Nav page={page} navigate={navigate} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      <main key={pageKey} className="page-enter">
+      <main key={pageKey}>
         {page.name === "landing" && <LandingPage navigate={navigate} />}
         {page.name === "shop" && <ShopPage navigate={navigate} />}
-        {page.name === "projects" && <ProjectsPage navigate={navigate} />}
+        {page.name === "projects" && <ProjectsPage />}
         {page.name === "blog" && <BlogPage navigate={navigate} />}
         {page.name === "post" && <BlogPostPage post={page.post} navigate={navigate} />}
         {page.name === "product" && <ProductDetailPage product={page.product} navigate={navigate} />}
       </main>
+      <Footer navigate={navigate} />
     </div>
   );
 }
