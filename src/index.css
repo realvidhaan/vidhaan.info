@@ -298,6 +298,9 @@ p, h1, h2 { margin: 0; }
 .page-head:has(.page-title-long) { padding-bottom: clamp(36px, 3.4vw, 64px); }
 .page-title-long { font-size: clamp(44px, 7.6vw, 150px); }
 .page-sub { display: inline-block; margin-top: 28px; font-size: clamp(24px, 2.9vw, 52px); letter-spacing: -0.02em; line-height: 1.15; }
+.github-link { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 800; }
+.github-link svg { width: 1em; height: 1em; }
+.github-link:hover { color: var(--lily); }
 .page-note { margin-top: 28px; }
 .crumbs { margin-bottom: 24px; font-weight: 800; }
 .crumbs button { color: var(--muted); }
