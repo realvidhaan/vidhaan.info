@@ -378,11 +378,12 @@ p, h1, h2 { margin: 0; }
 /* ─── FOOTER ────────────────────────────────────────────────────── */
 .footer { background: var(--night); color: var(--paper); padding: var(--gap) 0 24px; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 72px; margin-bottom: var(--gap); padding: 0 var(--gutter); font-weight: 800; font-size: 19px; }
-.footer-links > :hover, .footer-contact > :hover { color: var(--lily-bright); }
+.footer-links > :hover, .footer-contact a:hover { color: var(--lily-bright); }
 .footer-contact { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; padding: 0 var(--gutter); }
 .footer-email { padding: 8px 0; font-weight: 800; font-size: 16px; text-transform: uppercase; }
-.footer-social { display: block; padding: 10px; margin-right: -10px; }
-.footer-social svg { display: block; width: 24px; height: 24px; }
+.footer-socials { display: flex; margin-right: -10px; }
+.footer-socials a { display: block; padding: 10px; }
+.footer-socials svg { display: block; width: 24px; height: 24px; }
 .footer .wordmark { color: var(--lily-bright); }
 .footer-end { display: flex; justify-content: space-between; gap: 24px; padding: 28px var(--gutter) 0; }
 .footer :focus-visible { outline-color: var(--lily-bright); }
