@@ -18,7 +18,7 @@ const products: Product[] = [
   {
     id: 12,
     name: "Halloween Bobcat",
-    price: null,
+    price: 20,
     category: "Drawing",
     image: "/halloween-bobcat.jpg",
     shortDesc: "A grinning bobcat with jack-o'-lanterns and a haunted house",
@@ -29,7 +29,7 @@ const products: Product[] = [
   {
     id: 11,
     name: "The Shelf",
-    price: null,
+    price: 15,
     category: "Drawing",
     image: "/shelf.jpg",
     shortDesc: "Black and white drawing of a shelf full of collectibles",
@@ -40,7 +40,7 @@ const products: Product[] = [
   {
     id: 15,
     name: "Hanging Fruit",
-    price: null,
+    price: 25,
     category: "Drawing",
     image: "/hanging-fruit.jpg",
     shortDesc: "Black and white drawing of fruit in a hanging tray",
@@ -51,7 +51,7 @@ const products: Product[] = [
   {
     id: 14,
     name: "Face Studies",
-    price: null,
+    price: 12,
     category: "Sketch",
     image: "/face-studies.jpg",
     shortDesc: "Studies of an eye, a nose, an ear, and a mouth",
@@ -62,7 +62,7 @@ const products: Product[] = [
   {
     id: 13,
     name: "Pear on a Pillow",
-    price: null,
+    price: 20,
     category: "Sketch",
     image: "/pear-on-a-pillow.jpg",
     shortDesc: "Sketch of a pear on a pillow above draped cloth",
