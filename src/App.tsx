@@ -840,7 +840,7 @@ function Footer({ navigate }: { navigate: Navigate }) {
       <p className="wordmark" aria-hidden="true"><span>Vidhaan</span></p>
       <div className="footer-end">
         <span>© 2026 vidhaan.info</span>
-        <span>Vidhaan's Masterpieces, all works original</span>
+        <span>All works original</span>
       </div>
     </footer>
   );
