@@ -379,12 +379,13 @@ p, h1, h2 { margin: 0; }
 .footer { background: var(--night); color: var(--paper); padding: var(--gap) 0 24px; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 72px; margin-bottom: var(--gap); padding: 0 var(--gutter); font-weight: 800; font-size: 19px; }
 .footer-links > :hover, .footer-contact a:hover { color: var(--lily-bright); }
-.footer-contact { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; padding: 0 var(--gutter); }
-.footer-email { padding: 8px 0; font-weight: 800; font-size: 16px; text-transform: uppercase; }
-.footer-socials { display: flex; margin-right: -10px; }
-.footer-socials a { display: block; padding: 10px; }
+.footer-contact { display: flex; justify-content: space-between; align-items: center; margin: -6px 0 10px; padding: 0 calc(var(--gutter) - 12px); }
+.footer-email { padding: 17px 12px; font-weight: 800; font-size: clamp(12px, 7.3vw - 11.3px, 16px); text-transform: uppercase; }
+.footer-socials { display: flex; }
+.footer-socials a { display: block; padding: 16px 12px; }
 .footer-socials svg { display: block; width: 24px; height: 24px; }
-.footer .wordmark { color: var(--lily-bright); }
+/* The glyph box is taller than the line, so it would swallow clicks meant for the links above. */
+.footer .wordmark { color: var(--lily-bright); pointer-events: none; }
 .footer-end { display: flex; justify-content: space-between; gap: 24px; padding: 28px var(--gutter) 0; }
 .footer :focus-visible { outline-color: var(--lily-bright); }
 
