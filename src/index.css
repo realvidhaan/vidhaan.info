@@ -17,6 +17,7 @@
   --gutter: clamp(16px, 1.9vw, 36px);
   --gap: clamp(72px, 9vw, 160px);
   --nav-h: 64px;
+  --title: clamp(54px, 10.4vw, 220px);
   --rule: 1px solid var(--night);
   --ease: cubic-bezier(.2, .7, .2, 1);
 
@@ -288,7 +289,7 @@ p, h1, h2 { margin: 0; }
 .page-head { padding: clamp(36px, 4vw, 72px) var(--gutter) clamp(56px, 7vw, 120px); }
 .page-title {
   margin-left: -0.04em;
-  font-size: clamp(54px, 10.4vw, 220px);
+  font-size: var(--title);
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.92;
@@ -305,8 +306,21 @@ p, h1, h2 { margin: 0; }
 .crumbs button { color: var(--muted); }
 .crumbs button:hover { color: var(--lily); }
 
+/* One gap on the shop page: nav to title, title to filters, filters to frames.
+   The title's line box has blank space above (0.07em) and below (0.126em) its
+   letters, so both are allowed for. Re-measure if its font or line-height changes. */
+.page-head:has(.filters) {
+  --even: calc(clamp(36px, 4vw, 72px) + 0.07 * var(--title));
+  padding-bottom: var(--even);
+}
 /* Same lettering and rules as the nav cells, as separate buttons. */
-.filters { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 32px; }
+.filters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-top: calc(var(--even) - 0.126 * var(--title));
+}
 .filter {
   padding: 15px 12px;
   border: var(--rule);
