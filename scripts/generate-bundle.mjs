@@ -33,7 +33,7 @@ if (!cssHref) throw new Error(`Could not find stylesheet link tag in ${distIndex
 const js = await fs.readFile(distPathFromPublicHref(jsHref), "utf8");
 const css = await fs.readFile(distPathFromPublicHref(cssHref), "utf8");
 
-const faviconHref = extractAttr(distIndex, /<link\b[^>]*rel="icon"[^>]*>/i, "href") ?? "/favicon.svg";
+const faviconHref = extractAttr(distIndex, /<link\b[^>]*rel="icon"[^>]*>/i, "href") ?? "/portrait-icon.png";
 const iconsHref = extractAttr(distIndex, /<link\b[^>]*rel="apple-touch-icon"[^>]*>/i, "href");
 
 // Make favicon work when opening bundle.html via file://
@@ -56,7 +56,7 @@ bundled = bundled.replace(
 
 bundled = bundled.replace(
   /<link\b[^>]*rel="icon"[^>]*href="[^"]+"[^>]*>/i,
-  () => `<link rel="icon" type="image/svg+xml" href="${faviconRel}" />`
+  () => `<link rel="icon" type="image/png" href="${faviconRel}" />`
 );
 
 if (iconsRel) {

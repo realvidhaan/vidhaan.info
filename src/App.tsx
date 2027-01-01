@@ -188,7 +188,7 @@ const blogPosts = [
   {
     id: 1,
     title: "Reflecting on the ACSL Finals",
-    date: "Spring 2025",
+    date: "Spring 2026",
     category: "Competition",
     preview:
       "I scored 39 out of 40 at the ACSL Finals this past spring — here's what I took away from it.",
