@@ -606,7 +606,6 @@ function ShopPage({ navigate }: { navigate: Navigate }) {
             </button>
           ))}
         </div>
-        <p className="page-note">Original works. No prints, no reprints. Each one is one of a kind.</p>
       </header>
 
       <section className="wall">

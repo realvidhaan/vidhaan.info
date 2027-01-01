@@ -301,15 +301,25 @@ p, h1, h2 { margin: 0; }
 .github-link { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 800; }
 .github-link svg { width: 1em; height: 1em; }
 .github-link:hover { color: var(--lily); }
-.page-note { margin-top: 28px; }
 .crumbs { margin-bottom: 24px; font-weight: 800; }
 .crumbs button { color: var(--muted); }
 .crumbs button:hover { color: var(--lily); }
 
-.filters { display: flex; flex-wrap: wrap; margin-top: 28px; }
-.filter { font-size: clamp(24px, 3.2vw, 58px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.15; }
-.filter:not(:last-child)::after { content: '/'; padding: 0 0.16em; color: var(--night); }
-.filter.active, .filter:hover { color: var(--lily); }
+/* Same lettering and rules as the nav cells, as separate buttons. */
+.filters { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 32px; }
+.filter {
+  padding: 15px 12px;
+  border: var(--rule);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+}
+.filter:hover { background: var(--lily-pale); }
+.filter.active { background: var(--night); color: var(--paper); }
 
 /* ─── SHOP WALL ─────────────────────────────────────────────────── */
 .wall {
@@ -399,6 +409,8 @@ p, h1, h2 { margin: 0; }
 
 @media (max-width: 760px) {
   :root { --nav-h: 56px; }
+
+  .filters { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
 
   .nav-cell { display: none; }
   .nav-cell:first-child { display: block; flex-grow: 2; }
