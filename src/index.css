@@ -372,15 +372,37 @@ p, h1, h2 { margin: 0; }
 .venmo:hover { background: var(--night); }
 
 /* ─── PROJECTS ──────────────────────────────────────────────────── */
-.project { display: grid; grid-template-columns: 1.5fr 1fr; border-top: var(--rule); }
-.project-shot { display: flex; align-items: center; padding: var(--gutter); border-right: var(--rule); }
-.project-shot img { width: 100%; }
-.project-shot.is-logo { background: #fff; justify-content: center; min-height: 34vw; }
-.project-shot.is-logo img { width: auto; height: clamp(170px, 19vw, 360px); }
-.project-info { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: var(--gutter); }
-.project-name { font-size: clamp(40px, 4.6vw, 92px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; }
-.project-desc { max-width: 34em; font-size: 18px; }
-.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: auto; padding-top: 24px; }
+/* Same gap above and below the GitHub link. The title's line box ends 0.126em
+   below its baseline, so that is taken off the gap above. */
+.projects-head { --even: clamp(24px, 2.8vw, 56px); padding-bottom: var(--even); }
+.projects-head .github-link { display: flex; width: fit-content; margin-top: calc(var(--even) - 0.126 * var(--title)); line-height: 1; }
+
+.project-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 4vw, 72px) var(--gutter);
+  padding: 0 var(--gutter) var(--gap);
+}
+.project-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+.project-card { display: block; }
+.project-cover { display: block; overflow: hidden; }
+.project-cover img { width: 100%; height: auto; transition: transform 0.7s var(--ease); }
+.project-card:hover .project-cover img { transform: scale(1.03); }
+.project-name { display: block; margin: 18px 0 4px; font-size: clamp(26px, 2.4vw, 46px); font-weight: 900; letter-spacing: -0.035em; line-height: 1; }
+.project-card:hover .project-name { color: var(--lily); }
+
+.project-bar { display: flex; margin: 0 var(--gutter) var(--gutter); border: var(--rule); font-weight: 800; line-height: 1.2; }
+.project-bar > * { padding: 17px 20px; }
+.project-bar > :first-child { flex: 1; }
+.project-bar > a { border-left: var(--rule); }
+.project-bar > a:hover { background: var(--lily-pale); }
+.project-bar > .project-visit { background: var(--night); color: var(--paper); }
+.project-bar > .project-visit:hover { background: var(--lily); }
+.project-stage { display: block; margin: 0 var(--gutter); }
+.project-stage img { width: 100%; height: auto; }
+.project-about { display: grid; grid-template-columns: 1fr 2fr; gap: 24px var(--gutter); padding: var(--gap) var(--gutter); }
+.project-desc { max-width: 30em; font-size: clamp(20px, 1.9vw, 34px); line-height: 1.35; letter-spacing: -0.01em; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; padding: 0; list-style: none; }
 
 /* ─── JOURNAL AND BLOG ──────────────────────────────────────────── */
 .journal { padding-top: var(--gap); }
@@ -417,8 +439,6 @@ p, h1, h2 { margin: 0; }
 @media (max-width: 1000px) {
   .wall { grid-template-columns: repeat(3, 1fr); }
   .wall-item .framed { --frame: round(2.7vw, 1px); }
-  .project { grid-template-columns: 1fr; }
-  .project-shot { border-right: 0; border-bottom: var(--rule); }
 }
 
 @media (max-width: 760px) {
@@ -470,6 +490,12 @@ p, h1, h2 { margin: 0; }
   .product { grid-template-columns: 1fr; }
   .product-info { position: static; margin-top: 12px; }
   .post-layout { grid-template-columns: 1fr; }
+  .project-cards, .project-cards:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
+  .project-about { grid-template-columns: 1fr; }
+  .project-bar { flex-wrap: wrap; }
+  .project-bar > :first-child { flex-basis: 100%; border-bottom: var(--rule); }
+  .project-bar > a { flex: 1; padding-inline: 12px; text-align: center; }
+  .project-bar > :nth-child(2) { border-left: 0; }
   .footer-links { gap: 14px 32px; }
 }
 

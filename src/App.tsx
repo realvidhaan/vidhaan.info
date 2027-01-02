@@ -204,49 +204,61 @@ const CLAUDE_URL = "https://claude.ai/u/vtj";
 type Project = {
   name: string;
   kind: string;
+  summary: string; // one line under the title
   desc: string;
   stack: string[];
-  image: string;
-  isLogo?: boolean;
+  image: string; // 1920x1200: real UI, cropped to one moment, on a painting
+  alt: string;
   live: string;
   repo: string;
 };
 
+// The paintings behind the screenshots are public domain (CC0) from the Met Museum.
+// Ridr: Sisley, Sahurs Meadows in Morning Sun (437683). HappyBelly: Kensett, A Foggy
+// Sky (11308). AlgoFlow: Gifford, Isola Bella in Lago Maggiore (10945). RepoLens:
+// Bierstadt, Sunrise on the Matterhorn (10158).
 const projects: Project[] = [
   {
     name: "Ridr",
     kind: "Mobile carpooling app",
-    desc: "A carpooling app for school families. Ridr verifies every parent and student inside their own school's community, so rides only happen with people you already trust. Parents set the days they can drive, get matched with families on the same schedule, and follow each trip live. Fewer cars at pickup also means less gas burned. Coming to the App Store soon.",
+    summary: "A carpooling app for school families.",
+    desc: "Ridr verifies every parent and student inside their own school's community, so rides only happen with people you already trust. Parents set the days they can drive, get matched with families on the same schedule, and follow each trip live. Fewer cars at pickup also means less gas burned. Coming to the App Store soon.",
     stack: ["React Native", "Expo", "TypeScript", "NativeWind", "Supabase"],
-    image: "/projects/ridr-logo.png",
-    isLogo: true,
+    image: "/projects/ridr.webp",
+    alt: "Ridr on a phone: a month of matched carpools, and a live map of the car on its way",
     live: "https://ridrapp.vercel.app",
     repo: "https://github.com/realvidhaan/ridr",
   },
   {
     name: "HappyBelly AI",
     kind: "AI health tool",
-    desc: "A gamified, AI-first calorie and macronutrient tracking web application. Ditch tedious database logging: HappyBelly parses meals from plain English phrases and computer vision photo uploads, utilizing Llama models running on ultra-fast Groq chips with a self-correcting feedback loop.",
+    summary: "A gamified, AI-first calorie and macronutrient tracking web application.",
+    desc: "Ditch tedious database logging: HappyBelly parses meals from plain English phrases and computer vision photo uploads, utilizing Llama models running on ultra-fast Groq chips with a self-correcting feedback loop.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Groq API", "Llama 3", "Vercel"],
-    image: "/projects/happybelly.png",
+    image: "/projects/happybelly.webp",
+    alt: "HappyBelly showing calories and macros for the day above a list of logged meals",
     live: "https://happybelly-ai.vercel.app/",
     repo: "https://github.com/realvidhaan/happybelly-ai",
   },
   {
     name: "AlgoFlow",
     kind: "AI algorithm visualizer",
-    desc: "An interactive algorithm visualizer and builder. Create, test, and optimize algorithmic workflows with real-time visual debugging, data structure tracking, and AI-powered optimization insights.",
+    summary: "An interactive algorithm visualizer and builder.",
+    desc: "Create, test, and optimize algorithmic workflows with real-time visual debugging, data structure tracking, and AI-powered optimization insights.",
     stack: ["React", "Vite", "Tailwind", "Algorithms", "Vercel"],
-    image: "/projects/algoflow.png",
+    image: "/projects/algoflow.webp",
+    alt: "AlgoFlow partway through a quick sort, comparing 77 with the pivot 91",
     live: "https://algoflow-seven.vercel.app/",
     repo: "https://github.com/realvidhaan/algoflow",
   },
   {
     name: "RepoLens",
     kind: "AI developer tool",
-    desc: "A visual GitHub repository analyzer. Paste any public repo and get an instant architecture briefing, a live language breakdown, and a chat that actually knows the code. Powered by free AI with no API keys required.",
+    summary: "A visual GitHub repository analyzer.",
+    desc: "Paste any public repo and get an instant architecture briefing, a live language breakdown, and a chat that actually knows the code. Powered by free AI with no API keys required.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Free AI", "GitHub API"],
-    image: "/projects/repolens.png",
+    image: "/projects/repolens.webp",
+    alt: "RepoLens summary of the React repository: stars, forks, issues and languages",
     live: "https://repolens-two.vercel.app",
     repo: "https://github.com/realvidhaan/repolens",
   },
@@ -259,6 +271,7 @@ type Page =
   | { name: "landing" }
   | { name: "shop" }
   | { name: "projects" }
+  | { name: "project"; project: Project }
   | { name: "blog" }
   | { name: "post"; post: BlogPost }
   | { name: "product"; product: Product };
@@ -393,7 +406,7 @@ function useDrift() {
 const navLinks: { label: string; page: Page; owns: Page["name"][] }[] = [
   { label: "Vidhaan", page: { name: "landing" }, owns: ["landing"] },
   { label: "Shop", page: { name: "shop" }, owns: ["shop", "product"] },
-  { label: "Projects", page: { name: "projects" }, owns: ["projects"] },
+  { label: "Projects", page: { name: "projects" }, owns: ["projects", "project"] },
   { label: "Blog", page: { name: "blog" }, owns: ["blog", "post"] },
 ];
 
@@ -645,44 +658,86 @@ function ClaudeMark() {
   );
 }
 
-function ProjectsPage() {
+function ProjectCards({ items, navigate }: { items: Project[]; navigate: Navigate }) {
+  return (
+    <div className="project-cards">
+      {items.map((p) => (
+        <button
+          key={p.name}
+          className="project-card"
+          onClick={() => navigate({ name: "project", project: p })}
+        >
+          <span className="project-cover">
+            <img src={p.image} alt="" width={1920} height={1200} />
+          </span>
+          <span className="project-name">{p.name}</span>
+          <span className="work-meta">{p.kind}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ProjectsPage({ navigate }: { navigate: Navigate }) {
   return (
     <>
-      <header className="page-head">
+      <header className="page-head projects-head">
         <h1 className="page-title">Things I've built</h1>
         <a className="page-sub github-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
           <GitHubMark />
           GitHub
         </a>
       </header>
+      <ProjectCards items={projects} navigate={navigate} />
+    </>
+  );
+}
 
-      {projects.map((p) => (
-        <article className="project" key={p.name}>
-          <a
-            className={`project-shot ${p.isLogo ? "is-logo" : ""}`}
-            href={p.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${p.name}`}
-          >
-            <img src={p.image} alt="" loading="lazy" />
-          </a>
-          <div className="project-info">
-            <h2 className="project-name">{p.name}</h2>
-            <span className="chip">{p.kind}</span>
-            <p className="project-desc">{p.desc}</p>
-            <p className="work-meta">Built with {p.stack.join(", ")}</p>
-            <div className="project-links">
-              <a className="button" href={p.live} target="_blank" rel="noopener noreferrer">
-                Try the live demo
-              </a>
-              <a className="text-link" href={p.repo} target="_blank" rel="noopener noreferrer">
-                View source
-              </a>
-            </div>
-          </div>
-        </article>
-      ))}
+// ─── PROJECT DETAIL ──────────────────────────────────────────────────────────
+
+function ProjectDetailPage({ project, navigate }: { project: Project; navigate: Navigate }) {
+  return (
+    <>
+      <header className="page-head">
+        <p className="crumbs">
+          <button onClick={() => navigate({ name: "projects" })}>Projects</button> / <span>{project.name}</span>
+        </p>
+        <h1 className="page-title page-title-long">{project.name}</h1>
+        <p className="page-sub">{project.summary}</p>
+      </header>
+
+      <div className="project-bar">
+        <span>{project.kind}</span>
+        <a href={project.repo} target="_blank" rel="noopener noreferrer">View source</a>
+        <a className="project-visit" href={project.live} target="_blank" rel="noopener noreferrer">
+          Try the live demo
+        </a>
+      </div>
+
+      <a
+        className="project-stage"
+        href={project.live}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.name}`}
+      >
+        <img src={project.image} alt={project.alt} width={1920} height={1200} />
+      </a>
+
+      <section className="project-about">
+        <h2 className="section-title">The project</h2>
+        <div>
+          <p className="project-desc">{project.desc}</p>
+          <ul className="project-stack" aria-label="Built with">
+            {project.stack.map((s) => <li className="chip" key={s}>{s}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <div className="section-head">
+        <h2 className="section-title">Other projects</h2>
+      </div>
+      <ProjectCards items={projects.filter((p) => p !== project)} navigate={navigate} />
     </>
   );
 }
@@ -858,7 +913,10 @@ export default function App() {
   };
 
   // Remount <main> per page so local state (filters, active work) starts fresh.
-  const pageKey = page.name === "product" ? `product-${page.product.id}` : page.name;
+  const pageKey =
+    page.name === "product" ? `product-${page.product.id}`
+    : page.name === "project" ? `project-${page.project.name}`
+    : page.name;
 
   return (
     <div className="app">
@@ -866,7 +924,8 @@ export default function App() {
       <main key={pageKey}>
         {page.name === "landing" && <LandingPage navigate={navigate} />}
         {page.name === "shop" && <ShopPage navigate={navigate} />}
-        {page.name === "projects" && <ProjectsPage />}
+        {page.name === "projects" && <ProjectsPage navigate={navigate} />}
+        {page.name === "project" && <ProjectDetailPage project={page.project} navigate={navigate} />}
         {page.name === "blog" && <BlogPage navigate={navigate} />}
         {page.name === "post" && <BlogPostPage post={page.post} navigate={navigate} />}
         {page.name === "product" && <ProductDetailPage product={page.product} navigate={navigate} />}
