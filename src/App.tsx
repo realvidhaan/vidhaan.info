@@ -209,7 +209,8 @@ type Project = {
   stack: string[];
   image: string; // 1920x1200: real UI, cropped to one moment, on a painting
   alt: string;
-  live: string;
+  live?: string;
+  video?: string; // Vimeo id; plays on the project page in place of the live demo link
   repo: string;
 };
 
@@ -226,7 +227,7 @@ const projects: Project[] = [
     stack: ["React Native", "Expo", "TypeScript", "NativeWind", "Supabase"],
     image: "/projects/ridr.webp",
     alt: "Ridr on a phone: a month of matched carpools, and a live map of the car on its way",
-    live: "https://ridrapp.vercel.app",
+    video: "1239374730",
     repo: "https://github.com/realvidhaan/ridr",
   },
   {
@@ -695,7 +696,37 @@ function ProjectsPage({ navigate }: { navigate: Navigate }) {
 
 // ─── PROJECT DETAIL ──────────────────────────────────────────────────────────
 
+// The liquid glass Play button from @crqch/liquid-glass-svelte. It is written in
+// Svelte, so it is mounted into a React element, and only loaded on this page.
+function PlayButton({ onPlay }: { onPlay: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const play = useRef(onPlay);
+  useEffect(() => { play.current = onPlay; });
+
+  useEffect(() => {
+    const target = ref.current;
+    if (!target) return;
+    let stop: (() => void) | undefined;
+    let gone = false;
+    import("./glass/mountPlayButton")
+      .then(({ mountPlayButton }) => { if (!gone) stop = mountPlayButton(target, () => play.current()); })
+      .catch(() => {}); // the picture and the "Watch the demo" button still play it
+    return () => { gone = true; stop?.(); };
+  }, []);
+
+  return <div ref={ref} className="project-play" data-theme="dark" />;
+}
+
 function ProjectDetailPage({ project, navigate }: { project: Project; navigate: Navigate }) {
+  const [playing, setPlaying] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const picture = <img className="project-picture" src={project.image} alt={project.alt} width={1920} height={1200} />;
+
+  // Bring the player into view when it was started from the button above it.
+  useEffect(() => {
+    if (playing) stage.current?.scrollIntoView({ block: "center" });
+  }, [playing]);
+
   return (
     <>
       <header className="page-head">
@@ -709,20 +740,37 @@ function ProjectDetailPage({ project, navigate }: { project: Project; navigate: 
       <div className="project-bar">
         <span>{project.kind}</span>
         <a href={project.repo} target="_blank" rel="noopener noreferrer">View source</a>
-        <a className="project-visit" href={project.live} target="_blank" rel="noopener noreferrer">
-          Try the live demo
-        </a>
+        {project.video ? (
+          <button className="project-visit" onClick={() => setPlaying(true)}>Watch the demo</button>
+        ) : (
+          <a className="project-visit" href={project.live} target="_blank" rel="noopener noreferrer">
+            Try the live demo
+          </a>
+        )}
       </div>
 
-      <a
-        className="project-stage"
-        href={project.live}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.name}`}
-      >
-        <img src={project.image} alt={project.alt} width={1920} height={1200} />
-      </a>
+      <div className="project-stage" ref={stage}>
+        {playing ? (
+          <iframe
+            src={`https://player.vimeo.com/video/${project.video}?autoplay=1&dnt=1`}
+            title={`${project.name} demo video`}
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : project.video ? (
+          <div>
+            <button className="project-poster" onClick={() => setPlaying(true)} aria-label={`Watch the ${project.name} demo`}>
+              {picture}
+            </button>
+            <PlayButton onPlay={() => setPlaying(true)} />
+          </div>
+        ) : (
+          <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`}>
+            {picture}
+          </a>
+        )}
+      </div>
 
       <section className="project-about">
         <h2 className="section-title">The project</h2>

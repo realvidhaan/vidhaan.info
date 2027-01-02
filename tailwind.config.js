@@ -4,6 +4,8 @@ module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    // Only the button and its glass; the library has many more components.
+    "./node_modules/@crqch/liquid-glass-svelte/dist/glass/Glass{Button,Layer,Swap}.svelte",
   ],
   theme: {
     extend: {

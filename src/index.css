@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
 
+@import '@crqch/liquid-glass-svelte/glass.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -394,11 +396,15 @@ p, h1, h2 { margin: 0; }
 .project-bar { display: flex; margin: 0 var(--gutter) var(--gutter); border: var(--rule); font-weight: 800; line-height: 1.2; }
 .project-bar > * { padding: 17px 20px; }
 .project-bar > :first-child { flex: 1; }
-.project-bar > a { border-left: var(--rule); }
+.project-bar > :not(:first-child) { border-left: var(--rule); }
 .project-bar > a:hover { background: var(--lily-pale); }
 .project-bar > .project-visit { background: var(--night); color: var(--paper); }
 .project-bar > .project-visit:hover { background: var(--lily); }
-.project-stage { display: block; margin: 0 var(--gutter); }
+.project-stage { margin: 0 var(--gutter); }
+.project-stage > * { position: relative; display: block; width: 100%; }
+.project-stage iframe { aspect-ratio: 16 / 9; border: 0; background: #000; }
+.project-poster { display: block; width: 100%; }
+.project-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .project-stage img { width: 100%; height: auto; }
 .project-about { display: grid; grid-template-columns: 1fr 2fr; gap: 24px var(--gutter); padding: var(--gap) var(--gutter); }
 .project-desc { max-width: 30em; font-size: clamp(20px, 1.9vw, 34px); line-height: 1.35; letter-spacing: -0.01em; }
@@ -494,7 +500,7 @@ p, h1, h2 { margin: 0; }
   .project-about { grid-template-columns: 1fr; }
   .project-bar { flex-wrap: wrap; }
   .project-bar > :first-child { flex-basis: 100%; border-bottom: var(--rule); }
-  .project-bar > a { flex: 1; padding-inline: 12px; text-align: center; }
+  .project-bar > :not(:first-child) { flex: 1; padding-inline: 12px; text-align: center; }
   .project-bar > :nth-child(2) { border-left: 0; }
   .footer-links { gap: 14px 32px; }
 }
